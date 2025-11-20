@@ -109,7 +109,7 @@ if error:
 # Sidebar con información
 with st.sidebar:
     st.image("https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Logo_UPEU.svg/1200px-Logo_UPEU.svg.png", width=200)
-    st.markdown("### 📊 Información del Sistema")
+    st.markdown("### Información del Sistema")
     st.markdown("""
     Este sistema utiliza **Redes Neuronales Artificiales** para predecir el riesgo de deserción académica.
 
@@ -134,7 +134,7 @@ with st.sidebar:
     st.markdown("**Docente:** Guillermo Mamani Apaza")
 
 # Tabs para diferentes secciones
-tab1, tab2, tab3 = st.tabs(["📝 Predicción Individual", "📊 Información del Proyecto", "❓ Ayuda"])
+tab1, tab2, tab3 = st.tabs(["Predicción Individual", "Información del Proyecto", "Ayuda"])
 
 with tab1:
     st.markdown("### Ingrese los datos del estudiante:")
@@ -143,7 +143,7 @@ with tab1:
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown("#### 🛏️ Hábitos y Salud")
+        st.markdown("#### Hábitos y Salud")
         sueno_horas = st.slider("Horas de Sueño", 4.0, 12.0, 7.0, 0.5, key="sueno")
 
         actividad_fisica = st.selectbox(
@@ -164,7 +164,7 @@ with tab1:
             key="estilo"
         )
 
-        st.markdown("#### 😊 Factores Personales y Emocionales")
+        st.markdown("#### Factores Personales y Emocionales")
 
         estres_academico = st.selectbox(
             "Estrés Académico",
@@ -185,7 +185,7 @@ with tab1:
         )
 
     with col2:
-        st.markdown("#### 📚 Factores Académicos")
+        st.markdown("#### Factores Académicos")
 
         asistencia = st.slider("Asistencia (%)", 50.0, 100.0, 85.0, 1.0, key="asistencia")
 
@@ -260,7 +260,7 @@ with tab1:
 
         # Mostrar resultado
         st.markdown("---")
-        st.markdown("### 🎯 Resultado de la Predicción:")
+        st.markdown("### Resultado de la Predicción:")
 
         # Determinar clase CSS según el riesgo
         risk_classes = {
@@ -290,7 +290,7 @@ with tab1:
             st.metric("Confianza de la Predicción", f"{confidence:.2f}%")
 
         # Recomendaciones según nivel de riesgo
-        st.markdown("### 📋 Recomendaciones Institucionales:")
+        st.markdown("### Recomendaciones Institucionales:")
 
         recommendations = {
             'Sin riesgo': {
@@ -327,7 +327,7 @@ with tab1:
             st.error(rec['text'])
 
         # Mostrar distribución de probabilidades
-        with st.expander("📊 Ver distribución de probabilidades"):
+        with st.expander("Ver distribución de probabilidades"):
             prob_df = pd.DataFrame({
                 'Nivel de Riesgo': le.classes_,
                 'Probabilidad (%)': prediction[0] * 100
@@ -337,20 +337,20 @@ with tab1:
             st.dataframe(prob_df, use_container_width=True)
 
         # Mostrar datos de entrada
-        with st.expander("🔍 Ver datos ingresados"):
+        with st.expander("Ver datos ingresados"):
             st.dataframe(input_data.T, use_container_width=True)
 
 with tab2:
-    st.markdown("### 📖 Información del Proyecto")
+    st.markdown("### Información del Proyecto")
 
     st.markdown("""
     ## Predicción de la Deserción Académica mediante Redes Neuronales
 
-    ### 🎯 Objetivo
+    ### Objetivo
     Predecir el riesgo de deserción universitaria mediante redes neuronales artificiales,
     integrando factores académicos, personales, de salud y económicos.
 
-    ### 📊 Variables Consideradas
+    ### Variables Consideradas
 
     **Hábitos y Salud:**
     - Horas de sueño
@@ -375,7 +375,7 @@ with tab2:
     - Beca
     - Deudor
 
-    ### 🧠 Arquitectura del Modelo
+    ### Arquitectura del Modelo
 
     - **Tipo:** Red Neuronal Secuencial
     - **Capa de entrada:** 128 neuronas (ReLU)
@@ -387,7 +387,7 @@ with tab2:
     - **Entrenamiento:** 40 épocas, batch size 32
     - **Precisión:** ~99%
 
-    ### 📈 Resultados
+    ### Resultados
     El modelo alcanzó una precisión global del 99.25% en el conjunto de prueba,
     demostrando alta capacidad predictiva para identificar estudiantes en riesgo.
 
